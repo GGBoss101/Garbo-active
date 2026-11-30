@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Streamlit App
-        run: curl -s -o /dev/null -w "%{http_code}\n" https://your-app-name.streamlit.app/
+        run: curl -s -o /dev/null -w "%{http_code}\n" https://binny-bot-r8yz2zqhhizdv7vwcmhmwu.streamlit.app/
