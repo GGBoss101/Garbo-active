@@ -1,12 +1,41 @@
-name: Keep Streamlit App Alive
+# name: Keep Streamlit App Alive
+# on:
+#   schedule:
+#     - cron: '0 */4 * * *' # Runs every 4 hours
+#   workflow_dispatch:
+
+# jobs:
+#   ping:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Ping Streamlit App
+#         run: curl -s -o /dev/null -w "%{http_code}\n" https://binny-bot-r8yz2zqhhizdv7vwcmhmwu.streamlit.app/
+
+name: Wake Streamlit App
+
 on:
   schedule:
-    - cron: '0 */4 * * *' # Runs every 4 hours
-  workflow_dispatch:
+    - cron: '0 */3 * * *' # Runs every 3 hours
+  workflow_dispatch:       # Allows manual testing in the Actions tab
 
 jobs:
-  ping:
+  wake-app:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Streamlit App
-        run: curl -s -o /dev/null -w "%{http_code}\n" https://binny-bot-r8yz2zqhhizdv7vwcmhmwu.streamlit.app/
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Run wake-up script
+        env:
+          STREAMLIT_URL: "https://binny-bot-r8yz2zqhhizdv7vwcmhmwu.streamlit.app/"
+        run: python wake_up.py
